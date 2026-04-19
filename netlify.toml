@@ -1,0 +1,22 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/state"
+  to = "/.netlify/functions/state"
+  status = 200
+
+[[redirects]]
+  from = "/api/manual-scan"
+  to = "/.netlify/functions/manual-scan"
+  status = 200
+
+[functions]
+  node_bundler = "esbuild"
+
+[functions."scan-active"]
+  schedule = "*/15 7-16 * * 1-5"
+
+[functions."scan-monitor"]
+  schedule = "0 17,19,21 * * 1-5"
